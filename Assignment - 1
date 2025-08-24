@@ -1,0 +1,74 @@
+Question 1: Simple Course Registration.
+
+<!DOCTYPE html>
+<html>
+<head><title>Course Registration</title></head>
+<body>
+  <h3>Register Courses</h3>
+  Name: <input id="name"><br><br>
+  <input type="checkbox" value="AI101">AI Basics<br>
+  <input type="checkbox" value="ML201">Machine Learning<br>
+  <input type="checkbox" value="DS301">Data Science<br><br>
+  <button onclick="register()">Submit</button>
+  <p id="msg"></p>
+
+  <script>
+    function register() {
+      let name = document.getElementById("name").value;
+      let c = [...document.querySelectorAll("input:checked")].map(x=>x.value);
+      let m = document.getElementById("msg");
+      if(!name){m.innerText="Enter name"; return;}
+      if(c.includes("ML201")&&!c.includes("AI101")){m.innerText="Need AI101 for ML201"; return;}
+      if(c.includes("DS301")&&!c.includes("ML201")){m.innerText="Need ML201 for DS301"; return;}
+      m.innerText="Registration Successful!";
+    }
+  </script>
+</body>
+</html>
+
+=========================================================================================
+Question 2:Validate 4-digit Ascending number:
+
+<!DOCTYPE html>
+<html>
+<head><title>Validate Number</title></head>
+<body>
+  <h3>Enter 4-digit Number</h3>
+  <input id="num" maxlength="4">
+  <button onclick="check()">Validate</button>
+  <p id="res"></p>
+
+  <script>
+    function check(){
+      let n=document.getElementById("num").value, r=document.getElementById("res");
+      if(!/^\d{4}$/.test(n)) return r.innerText="Enter 4 digits";
+      if(n[0]=="0") return r.innerText="No leading 0";
+      for(let i=0;i<3;i++) if(n[i]>=n[i+1]) return r.innerText="Not ascending";
+      r.innerText="Valid number!";
+    }
+  </script>
+</body>
+</html>
+
+=============================================================================================
+Question 4:  Simple jQuery Image Animation.
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Gallery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <h3>Image Gallery</h3>
+  <img src="C:\Users\ADMIN\Downloads\192478-1920x1080-desktop-1080p-lionel-messi-wallpaper.jpg" width="120">
+
+  <script>
+    $("img").click(function(){
+      $(this).animate({opacity:0.5,width:"750px"},10000);
+    });
+  </script>
+</body>
+</html>
+
+==============================================================================================
